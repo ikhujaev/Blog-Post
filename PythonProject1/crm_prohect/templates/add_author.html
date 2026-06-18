@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+        {% load static %}
+    <link rel="stylesheet" href="{% static 'css/add_author.css' %}">
+</head>
+<body>
+<form method="POST">
+    {% csrf_token %}
+    {{form.as_p}}
+<button type="submit">Add</button>
+</form>
+</body>
+</html>

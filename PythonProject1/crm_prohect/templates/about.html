@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Me - My Blog</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/about1.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <h1 class="logo">My Blog</h1>
+    <nav class="nav">
+        <a href="/">Home</a>
+        <a href="{% url 'about_view' %}">About</a>
+        <a href="{% url 'contact_view' %}">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- Men haqimda section -->
+    <section class="about-me">
+        <h1 class="section-title">About Me</h1>
+        <p class="about-text">
+            Hi! I'm Jhon, a passionate blogger who loves sharing ideas, tutorials, and insights about life and technology.
+            This blog is my personal space to express, explore, and connect with curious minds. I believe in creating content
+            that is engaging, useful, and enjoyable to read.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 My Blog</p>
+</footer>
+
+</body>
+</html>

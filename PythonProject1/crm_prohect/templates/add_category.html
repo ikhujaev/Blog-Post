@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Category</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/add_category.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <form method="POST" class="form-box">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-add">Add</button>
+
+        <a href="/" class="btn-back">← Qaytish</a>
+    </form>
+
+</div>
+
+</body>
+</html>

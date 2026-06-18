@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <link rel="stylesheet" href="{% static 'css/home12.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <h1 class="logo">
+                <a href="/">My Blog</a>
+            </h1>
+
+            <nav class="nav">
+                <a href="{% url 'about_view' %}">Haqida</a>
+                <a href="{% url 'contact_view' %}">Aloqa</a>
+
+                {% if user.is_authenticated %}
+                    <span class="username">{{ user.username }}</span>
+                    <a href="{% url 'add_post' %}" class="btn btn-outline">Yangi post</a>
+                    <a href="{% url 'add_category' %}" class="btn btn-outline">Kategoriya qo‘shish</a>
+                    <a href="{% url 'logout' %}" class="btn btn-logout">Chiqish</a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-primary">Ro‘yxatdan o‘tish</a>
+                    <!-- Agar login sahifasi bo‘lsa qo‘shing: -->
+                    <!-- <a href="{% url 'login' %}" class="btn btn-outline">Kirish</a> -->
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="search-wrapper">
+        <form method="get" class="search-box">
+            <input 
+                placeholder="Maqola, mavzu yoki kalit so‘z..." 
+                type="text" 
+                name="q" 
+                value="{{ q|default_if_none:'' }}"
+                autocomplete="off"
+            >
+            <button type="submit">Qidirish</button>
+        </form>
+    </div>
+
+    <main class="container">
+        <div class="posts-grid">
+            {% for post in page_obj %}
+                <article class="post-card">
+                    <a href="{% url 'post_detail' post.pk %}" class="post-link">
+                        <h2 class="post-title">{{ post.title }}</h2>
+                        {% if post.subtitle or post.excerpt %}
+                            <p class="post-excerpt">
+                                {{ post.subtitle|default:post.excerpt|truncatewords:25 }}
+                            </p>
+                        {% endif %}
+                        <div class="post-meta">
+                            <time>{{ post.created_at|date:"d M Y" }}</time>
+                            {% if post.category %}
+                                <span class="category">{{ post.category }}</span>
+                            {% endif %}
+                        </div>
+                    </a>
+                </article>
+            {% empty %}
+                <p class="no-posts">Hozircha hech qanday maqola topilmadi...</p>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q }}{% endif %}" class="page-link">← Oldingi</a>
+            {% endif %}
+
+            <span class="page-current">Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}" class="page-link">Keyingi →</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>© {{ 'now'|date:"Y" }} My Blog — Barcha huquqlar himoyalangan</p>
+        </div>
+    </footer>
+
+</body>
+</html>

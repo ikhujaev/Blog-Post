@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post_detail.title }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/stylee.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <h1 class="logo">My Blog</h1>
+    <nav class="nav">
+        <a href="/">Home</a>
+        <a href="{% url 'about_view' %}">About</a>
+        <a href="{% url 'contact_view' %}">Contact</a>
+    </nav>
+</header>
+<main class="container">
+            {% if post_detail.image %}
+           <img src="{{ post_detail.image.url }}" class="post-img" alt="">
+
+        {% endif %}
+
+    <article class="post-detail">
+        <h1 class="post-title">{{ post_detail.title }}</h1>
+
+        <p class="post-date">
+            {{ post_detail.date_posted }}
+            Last updated: {{ post_detail.updated_at }}
+        </p>
+
+        <div class="post-content">
+            {{ post_detail.content }}
+        </div>
+       {% if request.user == post_detail.author %}
+    <a href="{% url 'edit' post_detail.pk %}">Edit</a>
+        <a href="{% url 'delete' post_detail.pk %}">Delete</a>
+    {% else %}
+    <h2>Bu post sizga tegishli emas</h2>
+    {% endif %}
+
+    </article>
+</main>
+    <form method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">send</button>
+    </form>
+{% for comment in post_detail.comments.all %}
+<h3>{{comment.user.username}}</h3>
+<small>{{comment.date_posted}}</small>
+<p>{{comment.content}}</p>
+{% endfor %}
+<footer class="footer">
+    <p>© 2026 My Blog</p>
+</footer>
+
+</body>
+</html>
